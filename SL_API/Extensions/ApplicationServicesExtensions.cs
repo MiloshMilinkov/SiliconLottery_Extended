@@ -42,7 +42,11 @@ namespace SL_API.Extensions
             services.AddScoped<IOrderService, OrderService>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             //services.AddScoped(typeof(IGenericRepository<>),typeof(GenericRepository<>));
-            services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+            // AutoMapper 15+ is commercially licensed; the key comes from configuration
+            // (user-secrets or the AutoMapper__LicenseKey environment variable), never from source.
+            services.AddAutoMapper(
+                cfg => cfg.LicenseKey = config["AutoMapper:LicenseKey"],
+                AppDomain.CurrentDomain.GetAssemblies());
 
             //Flatting out an error from an object to an array of strings
             //Overly complicated code that only does the above and stores the error in the class we created
