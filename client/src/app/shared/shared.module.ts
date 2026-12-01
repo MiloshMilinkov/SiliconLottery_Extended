@@ -28,10 +28,10 @@ import { LanguageService } from './language.service';
   ],
   imports: [
     CommonModule,
-    PaginationModule.forRoot(),
-    CarouselModule.forRoot(),
+    PaginationModule,
+    CarouselModule,
     ReactiveFormsModule,
-    BsDropdownModule.forRoot(),
+    BsDropdownModule,
     CdkStepperModule,
     RouterModule
 

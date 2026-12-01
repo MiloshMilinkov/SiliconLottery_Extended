@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AccountService } from '../account.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -6,9 +6,11 @@ import { LanguageService } from 'src/app/shared/language.service';
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss']
+    selector: 'app-login',
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class LoginComponent implements OnDestroy{
 
@@ -26,7 +28,7 @@ export class LoginComponent implements OnDestroy{
     private router: Router, 
     private activatedRoute: ActivatedRoute,
     private languageService: LanguageService){
-      this.returnUrl = this.activatedRoute.snapshot.queryParams['returnUrl' || '/shop'];
+      this.returnUrl = this.activatedRoute.snapshot.queryParams['returnUrl'] || '/shop';
       this.languageSubscription = this.languageService.currentLanguage$.subscribe(lang => {
         this.currentLanguage = lang;
       });
