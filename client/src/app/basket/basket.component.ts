@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { BasketService } from './basket.service';
 import { BasketItem } from '../shared/models/basket';
 
@@ -6,6 +6,7 @@ import { BasketItem } from '../shared/models/basket';
     selector: 'app-basket',
     templateUrl: './basket.component.html',
     styleUrls: ['./basket.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BasketComponent {

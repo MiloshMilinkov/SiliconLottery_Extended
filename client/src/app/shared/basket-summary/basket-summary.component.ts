@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Basket, BasketItem } from '../models/basket';
 import { BasketService } from 'src/app/basket/basket.service';
 
@@ -6,6 +6,7 @@ import { BasketService } from 'src/app/basket/basket.service';
     selector: 'app-basket-summary',
     templateUrl: './basket-summary.component.html',
     styleUrls: ['./basket-summary.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BasketSummaryComponent {

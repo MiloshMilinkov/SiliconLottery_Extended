@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Order } from 'src/app/shared/models/order';
 import { BreadcrumbService } from 'xng-breadcrumb';
@@ -7,6 +7,7 @@ import { OrdersService } from '../orders.service';
     selector: 'app-order-detailed',
     templateUrl: './order-detailed.component.html',
     styleUrls: ['./order-detailed.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class OrderDetailedComponent implements OnInit {
