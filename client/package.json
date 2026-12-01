@@ -26,16 +26,16 @@
     "bootstrap": "^5.1.3",
     "cuid": "^3.0.0",
     "font-awesome": "^4.7.0",
-    "ngx-bootstrap": "^10.2.0",
-    "ngx-spinner": "^15.0.1",
-    "ngx-toastr": "^16.2.0",
+    "ngx-bootstrap": "^22.0.0",
+    "ngx-spinner": "^22.0.1",
+    "ngx-toastr": "^20.0.5",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
-    "xng-breadcrumb": "^9.0.0",
+    "xng-breadcrumb": "^15.0.0",
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^22.3.0",
+    "@angular/build": "^22.3.0",
     "@angular/cli": "~22.3.0",
     "@angular/compiler-cli": "^22.3.2",
     "@types/jasmine": "~4.3.0",
@@ -47,5 +47,11 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.0.0",
     "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "ngx-toastr": {
+      "@angular/core": "$@angular/core",
+      "@angular/common": "$@angular/common"
+    }
   }
 }

@@ -22,7 +22,7 @@ import { CoreModule } from "../core/core.module";
         SharedModule,
         ShopRoutingModule,
         CdkAccordionModule,
-        AccordionModule.forRoot(),
+        AccordionModule,
         CoreModule
     ]
 })

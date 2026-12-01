@@ -28,7 +28,7 @@ export class LoginComponent implements OnDestroy{
     private router: Router, 
     private activatedRoute: ActivatedRoute,
     private languageService: LanguageService){
-      this.returnUrl = this.activatedRoute.snapshot.queryParams['returnUrl' || '/shop'];
+      this.returnUrl = this.activatedRoute.snapshot.queryParams['returnUrl'] || '/shop';
       this.languageSubscription = this.languageService.currentLanguage$.subscribe(lang => {
         this.currentLanguage = lang;
       });

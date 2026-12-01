@@ -39,7 +39,7 @@ $client-theme: mat.m2-define-light-theme((
 
 
 /* Importing Bootstrap SCSS file. */
-@import "./node_modules/bootstrap/scss/bootstrap";
+@import "bootstrap/scss/bootstrap";
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
 
 html, body { height: 100%; }
