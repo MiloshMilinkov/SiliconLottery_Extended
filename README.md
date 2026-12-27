@@ -1,18 +1,41 @@
-# Silicon Lottery (extended)
+<img src="client/src/assets/Images/storeLogo_.png" width="80" alt="Silicon Lottery chip logo">
+
+# Silicon Lottery
+
+A computer hardware store built for my graduate thesis in *Integration of Software Technologies*. Shoppers can filter parts by brand and type, build a basket and review past orders.
 
 > **⚠️ View only — not open source.**
 > This code is public for viewing only. Copying, modifying, deploying, redistributing or reusing any part of it (code, design, texts or branding), or using it to train AI models, is not allowed without written permission. See [LICENSE](LICENSE).
 
-The "Silicon Lottery" project is a graduate thesis from the subject "Integration of Software Technologies". Basically, "Silicon Lottery" is an e-commerce web application that will simulate the operation of an online store for the purpose of selling computer equipment.
+[Browse the storefront code](client/src/app/shop) · [Explore the API](SL_API/Controllers) · [Original thesis repository](https://github.com/MiloshMilinkov/SiliconLottery)
 
-The project will be done with the help of three technologies.
-1. AngularJs
-2. .NET Web API (.NET 7.0.3)
-3. Microsoft SQL (Server v18,Production), SQLite (Development)
+## From catalog to order
 
-Some personal challenges are full versioning with GIT and full development of the application in Visual Studio Code IDE.
+| Step | In the storefront | Behind the screen |
+| --- | --- | --- |
+| **Find a part** | Search, filter, sort and page through products. | [Products controller](SL_API/Controllers/ProductsController.cs) |
+| **Build a basket** | Review items and totals before checkout. | [Basket storage](Infrastructure/Data/BasketRepository.cs) |
+| **Check out** | Enter a delivery address, select delivery and submit the order. | [Checkout flow](client/src/app/checkout) |
+| **Review orders** | Sign in to see order history and open an individual order. | [Orders controller](SL_API/Controllers/OrdersController.cs) |
 
-THIS IS A CONTINUED REPO FROM https://github.com/MiloshMilinkov/SiliconLottery, i made a mistake in version controll that cost me the functionality to commit further to the mentioned remote repo, this repo will be inherit it.
+The checkout submits an order for the selected delivery option. Card processing is outside the scope of this demo.
+
+## Local development
+
+This repository continues the archived thesis project. The current [Angular client](client/package.json) uses Angular 22, and the [API](SL_API/SL_API.csproj) targets .NET 10.
+
+| Component | From the repository root |
+| --- | --- |
+| API | `dotnet run --project SL_API` |
+| Storefront | In `client/`, run `npm ci` and then `npm start`. |
+
+The [Angular development server](client/angular.json) expects local HTTPS certificates. Check that setup before starting the storefront.
+
+## How it was built
+
+The [Angular routes](client/src/app/app-routing.module.ts) group the shop, basket, checkout and account screens. ASP.NET Core controllers use [domain interfaces](Core/Interfaces), with Entity Framework Core and SQLite in [Infrastructure](Infrastructure).
+
+[Development workflow](https://github.com/MiloshMilinkov/claude-workflow)
 
 ## License
 
